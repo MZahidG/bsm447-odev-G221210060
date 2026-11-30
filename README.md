@@ -1,51 +1,82 @@
-# CepVitrin
+# Teknova
 
-BSM447 Mobil Uygulama Geliştirme dönem ödevi: akıllı telefonları keşfetme ve kaydetme uygulaması.
+**Akıllı telefonları keşfet, detaylarını incele, favorilerini kaydet.**
+
+Teknova, akıllı telefonları sade ve modern bir arayüzde bir araya getirmeyi amaçlayan mobil mağaza projesidir. Sakarya Üniversitesi BSM447 Mobil Uygulama Geliştirme dersi dönem ödevi kapsamında hazırlanacaktır.
+
+> **Proje durumu:** Tasarım aşamasında. Uygulama adı ve ilk logo konsepti seçildi. Ekran tasarımları onay sürecinde; uygulama geliştirmesi henüz başlamadı.
+
+## Ödev bilgileri
 
 | Alan | Değer |
 | --- | --- |
 | Öğrenci no | G221210060 |
 | Konu | K03 - Online Mağaza (DummyJSON Products) |
-| Varyant | a - Akıllı telefonlar |
-| Ek kural | 5 - Yükleniyor ve hata ekranı; Tekrar dene |
+| Varyant | A - Akıllı telefonlar |
+| Ek kural | 5 - Yükleniyor göstergesi, hata mesajı ve Tekrar dene |
+| Uygulama adı | Teknova |
+| GitHub deposu | bsm447-odev-G221210060 |
 | Kalıcı veri yöntemi | AsyncStorage (planlanan) |
 | Teknoloji | React Native + Expo, TypeScript, React Navigation (planlanan) |
-| Durum | Gereksinimler ve geliştirme planı hazır; uygulama henüz oluşturulmadı |
 
-## Kapsam
+## Planlanan ekranlar
 
-- **Liste:** API'den telefonları `fetch` + `useEffect` ile alır; `FlatList`, `keyExtractor` ve harf duyarsız `TextInput` araması kullanır. Kartta ad, görsel ve fiyat bulunur.
-- **Detay:** `route.params` üzerinden ürünü alır. Açıklama, marka, puan, stok, görseller ve yorumları gösterir. Kaydet / kayıttan çıkar düğmesi burada bulunur.
-- **Kaydedilenler:** kaydedilen telefonları gösterir; uygulama kapatılıp açıldığında kayıtlar korunur.
-- Liste ve Kaydedilenler alt sekmelerde; Detay bu sekmelerin üstünde Stack ekranıdır.
-- İndirimli fiyat `price * (1 - discountPercentage / 100)` ile hesaplanır. Eski fiyat üstü çizili, yeni fiyat vurgulu gösterilir. `stock < 10` ise “Son N ürün” rozeti görünür.
-- API isteği sırasında gösterge; başarısızlıkta hata mesajı ve “Tekrar dene” düğmesi görünür.
+| Ekran | İçerik |
+| --- | --- |
+| Ürünler | Telefon görselleri, ürün adları, normal ve indirimli fiyatlar; büyük/küçük harfe duyarsız arama |
+| Ürün Detayı | Büyük ürün görselleri, marka, açıklama, fiyatlar, puan, stok, yorumlar ve kaydetme düğmesi |
+| Kaydedilenler | Kaydedilen telefonlar, ürün detayına geçiş ve boş liste görünümü |
+
+Ürünler ve Kaydedilenler alt sekmelerde yer alacak. Ürün Detayı geri dönüşlü ayrı bir ekran olarak açılacak. Kaydedilen ürünler uygulama kapatılıp yeniden açıldığında korunacak.
+
+### Konuya özel gereksinimler
+
+- İndirimli fiyat, normal fiyat ve indirim yüzdesinden hesaplanacak; normal fiyat üstü çizili, indirimli fiyat vurgulu gösterilecek.
+- Stok 10'un altındaysa **“Son N ürün”** rozeti gösterilecek.
+
+### Ek kural 5: Yükleniyor ve hata durumları
+
+- Veri beklenirken dönen gösterge ve **“Telefonlar yükleniyor…”** mesajı görünecek.
+- Bağlantı hatasında açıklayıcı mesaj ve **“Tekrar dene”** düğmesi bulunacak.
+- Arama sonucu yoksa ve kaydedilenler boşsa uygun boş durum görünümleri kullanılacak.
+
+## Görsel kimlik
+
+Teknova'nın ilk logo konsepti, telefon çerçevesiyle T harfini birleştirir. Arayüzde açık zemin, beyaz kartlar, koyu lacivert metinler ve kobalt mavisi vurgu kullanılacak. Yüksek okunabilirlik, sade ürün kartları ve kolay erişilen eylemler önceliklidir.
+
+Logo ilk konsept olarak seçildi; ekranların nihai görsel tasarımı henüz onaylanmadı.
 
 ## Veri kaynağı
 
 [DummyJSON akıllı telefonlar](https://dummyjson.com/products/category/smartphones)
 
-Uygulama veriyi çalışma anında çekecek. API yanıtı projeye sabit JSON olarak eklenmeyecek. Ürün kimliği `id`; beklenen liste yolu `products`. API erişimi ve alanları uygulama geliştirme aşamasında doğrulanacak.
+Telefon kataloğu uygulama çalışırken bu kaynaktan alınacak; sabit bir katalog dosyası kullanılmayacak. API erişimi ve veri alanları geliştirme aşamasında doğrulanacak.
 
-## Geliştirme
+## Yol haritası
 
-Henüz çalıştırılabilir Expo projesi yok. İkinci gün proje bu deponun köküne kurulacak. Güncel Expo Go ile uyumlu sürüm seçilerek React Navigation ve AsyncStorage eklenecek. Ayrıntılar: [10 günlük yol haritası](docs/YOL_HARITASI.md), [ekran ve mimari tasarım](docs/TASARIM.md).
+- [10 günlük geliştirme ve commit planı](docs/YOL_HARITASI.md)
+- [İlk ekran ve mimari planı](docs/TASARIM.md) — önceki CepVitrin adıyla hazırlanmış başlangıç belgesi; Teknova tasarımına göre güncellenecek.
+- [Teslim kontrol listesi](docs/TESLIM.md)
+
+Önce görsel tasarım tamamlanıp onaylanacak, ardından uygulama geliştirmesine geçilecek.
 
 ## Ekran görüntüleri
 
-Henüz çekilmedi. Gerçek uygulama tamamlandığında aşağıdaki üç ekran eklenecek:
+Henüz çalışan uygulamadan ekran görüntüsü alınmadı. Uygulama tamamlandığında burada üç gerçek ekran görüntüsü yer alacak:
 
-- Liste: `docs/screenshots/liste.png`
-- Detay: `docs/screenshots/detay.png`
-- Kaydedilenler: `docs/screenshots/kaydedilenler.png`
+- Ürünler
+- Ürün Detayı
+- Kaydedilenler
+
+Tasarım taslakları, gerçek uygulama ekran görüntüsü olarak sunulmayacak.
 
 ## APK ve ekran kaydı
 
-- APK bağlantısı: henüz üretilmedi. `preview` profiliyle APK oluşturulup telefonda/emülatörde denendikten sonra Release bağlantısı eklenecek.
+- APK bağlantısı: henüz üretilmedi. Android cihazda veya emülatörde doğrulandıktan sonra GitHub Releases bağlantısı eklenecek.
 - En fazla 1 dakikalık ekran kaydı: henüz hazırlanmadı. Üç ekranı ve uygulamayı yeniden açtıktan sonra kayıtların durduğunu gösterecek.
 
 ## Teslim
 
 15 Aralık 2026, 23.59'a kadar OBİS'e `G221210060_BSM447.zip` yüklenmeli. Kontrol günü: 24 Aralık 2026; kesin saat OBİS randevu listesinde. [Teslim kontrol listesi](docs/TESLIM.md).
 
-En az 10 anlamlı commit, en az 10 farklı gerçek günde gerekli. Geçmiş tarihli veya boş commit kullanılmayacak. Bu repo şu anda yalnızca ilk gün hazırlığını içerir.
+En az 10 anlamlı commit, en az 10 farklı gerçek günde gerekli. Çalışma, gerçek ilerlemeyi açıklayan commit'lerle kaydedilecek; commit tarihleri değiştirilmeyecek.
