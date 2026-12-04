@@ -1,4 +1,5 @@
-import { Image, ScrollView, StyleSheet, Text } from 'react-native';
+import { useState } from 'react';
+import { Image, Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../navigation/types';
@@ -7,6 +8,7 @@ import {
     formatPrice,
 } from '../utils/pricing';
 
+
 type Props = NativeStackScreenProps<
     RootStackParamList,
     'ProductDetail'
@@ -14,6 +16,7 @@ type Props = NativeStackScreenProps<
 
 export default function ProductDetailScreen({ route }: Props) {
     const { product } = route.params;
+    const [selectedImageIndex, setSelectedImageIndex] = useState(0);
 
     const discountedPrice = calculateDiscountedPrice(
         product.price,
@@ -27,39 +30,43 @@ export default function ProductDetailScreen({ route }: Props) {
         >
             <ScrollView contentContainerStyle={styles.content}>
                 <Image
-                    source={{ uri: product.images[0] ?? product.thumbnail }}
+                    source={{
+                        uri: product.images[selectedImageIndex] ?? product.thumbnail,
+                    }}
                     style={styles.image}
                     resizeMode="contain"
                     accessibilityLabel={`${product.title} ürün görseli`}
                 />
 
-                <Text style={styles.brand}>
-                    {product.brand ?? 'Akıllı telefon'}
-                </Text>
-
-                <Text style={styles.title}>{product.title}</Text>
-
-                <Text style={styles.summary}>
-                    Puan: {product.rating.toLocaleString('tr-TR')} / 5
-                    {' · '}Stok: {product.stock}
-                </Text>
-
-                <Text style={styles.originalPrice}>
-                    {formatPrice(product.price)}
-                </Text>
-
-                <Text style={styles.discountedPrice}>
-                    {formatPrice(discountedPrice)}
-                </Text>
-
-                {product.stock < 10 && (
-                    <Text style={styles.stockWarning}>
-                        Son {product.stock} ürün
-                    </Text>
+                {product.images.length > 1 && (
+                    <ScrollView
+                        horizontal
+                        showsHorizontalScrollIndicator={false}
+                        contentContainerStyle={styles.thumbnailRow}
+                    >
+                        {product.images.map((uri, index) => (
+                            <Pressable
+                                key={`${uri}-${index}`}
+                                onPress={() => setSelectedImageIndex(index)}
+                                style={[
+                                    styles.thumbnailButton,
+                                    selectedImageIndex === index && styles.selectedThumbnail,
+                                ]}
+                                accessibilityRole="button"
+                                accessibilityLabel={`${index + 1}. ürün görselini göster`}
+                                accessibilityState={{
+                                    selected: selectedImageIndex === index,
+                                }}
+                            >
+                                <Image
+                                    source={{ uri }}
+                                    style={styles.thumbnailImage}
+                                    resizeMode="contain"
+                                />
+                            </Pressable>
+                        ))}
+                    </ScrollView>
                 )}
-
-                <Text style={styles.sectionTitle}>Ürün hakkında</Text>
-                <Text style={styles.description}>{product.description}</Text>
             </ScrollView>
         </SafeAreaView>
     );
@@ -131,5 +138,25 @@ const styles = StyleSheet.create({
         fontSize: 16,
         lineHeight: 25,
         color: '#475569',
+    },
+    thumbnailRow: {
+        gap: 10,
+        paddingBottom: 20,
+    },
+    thumbnailButton: {
+        width: 64,
+        height: 72,
+        padding: 4,
+        borderRadius: 12,
+        borderWidth: 2,
+        borderColor: '#E2E7F0',
+        backgroundColor: '#FFFFFF',
+    },
+    selectedThumbnail: {
+        borderColor: '#2457E6',
+    },
+    thumbnailImage: {
+        width: '100%',
+        height: '100%',
     },
 });
