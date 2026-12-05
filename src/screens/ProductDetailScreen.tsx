@@ -67,6 +67,32 @@ export default function ProductDetailScreen({ route }: Props) {
                         ))}
                     </ScrollView>
                 )}
+                <Text style={styles.brand}>
+                    {product.brand ?? 'Marka bilgisi yok'}
+                </Text>
+                <Text style={styles.title}>{product.title}</Text>
+                <Text style={styles.summary}>
+                    Puan: {product.rating.toFixed(1)} / 5 · Stok: {product.stock} adet
+                </Text>
+
+                <Text style={styles.originalPrice}>
+                    {formatPrice(product.price)}
+                </Text>
+                <Text style={styles.discountedPrice}>
+                    {formatPrice(discountedPrice)}
+                </Text>
+                <Text style={styles.summary}>
+                    %{product.discountPercentage.toFixed(0)} indirim uygulandı
+                </Text>
+
+                {product.stock < 10 && (
+                    <Text style={styles.stockWarning}>
+                        Son {product.stock} ürün
+                    </Text>
+                )}
+
+                <Text style={styles.sectionTitle}>Açıklama</Text>
+                <Text style={styles.description}>{product.description}</Text>
             </ScrollView>
         </SafeAreaView>
     );
