@@ -3,6 +3,8 @@ import { Image, Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../navigation/types';
+import { Ionicons } from '@react-native-vector-icons/ionicons';
+import { useSavedProducts } from '../context/SavedProductsContext';
 import {
     calculateDiscountedPrice,
     formatPrice,
@@ -17,6 +19,8 @@ type Props = NativeStackScreenProps<
 export default function ProductDetailScreen({ route }: Props) {
     const { product } = route.params;
     const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+    const { isSaved, toggleSaved } = useSavedProducts();
+    const saved = isSaved(product.id);
 
     const discountedPrice = calculateDiscountedPrice(
         product.price,
@@ -90,6 +94,22 @@ export default function ProductDetailScreen({ route }: Props) {
                         Son {product.stock} ürün
                     </Text>
                 )}
+                <Pressable
+                    onPress={() => toggleSaved(product)}
+                    style={[styles.saveButton, saved && styles.savedButton]}
+                    accessibilityRole="button"
+                    accessibilityLabel={saved ? 'Kayıtlardan çıkar' : 'Ürünü kaydet'}
+                    accessibilityState={{ selected: saved }}
+                >
+                    <Ionicons
+                        name={saved ? 'bookmark' : 'bookmark-outline'}
+                        size={20}
+                        color={saved ? '#FFFFFF' : '#2457E6'}
+                    />
+                    <Text style={[styles.saveButtonText, saved && styles.savedButtonText]}>
+                        {saved ? 'Kaydedildi' : 'Kaydet'}
+                    </Text>
+                </Pressable>
 
                 <Text style={styles.sectionTitle}>Açıklama</Text>
                 <Text style={styles.description}>{product.description}</Text>
@@ -184,5 +204,27 @@ const styles = StyleSheet.create({
     thumbnailImage: {
         width: '100%',
         height: '100%',
+    }, saveButton: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 8,
+        marginTop: 20,
+        paddingVertical: 14,
+        borderRadius: 14,
+        borderWidth: 1.5,
+        borderColor: '#2457E6',
+        backgroundColor: '#FFFFFF',
+    },
+    savedButton: {
+        backgroundColor: '#2457E6',
+    },
+    saveButtonText: {
+        fontSize: 16,
+        fontWeight: '700',
+        color: '#2457E6',
+    },
+    savedButtonText: {
+        color: '#FFFFFF',
     },
 });
