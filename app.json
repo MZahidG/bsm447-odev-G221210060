@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "teknova",
+    "name": "Teknova",
     "slug": "teknova",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -16,7 +16,8 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.mzahidg.teknova"
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -24,6 +25,11 @@
     "plugins": [
       "expo-font",
       "@react-native-vector-icons/ionicons"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "d2b26b61-e514-455f-8c64-6d54c91421fd"
+      }
+    }
   }
 }
