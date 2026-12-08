@@ -1,13 +1,15 @@
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@react-native-vector-icons/ionicons';
 import type { Product } from '../types/product';
 import { calculateDiscountedPrice, formatPrice } from '../utils/pricing';
 
 type ProductCardProps = {
     product: Product;
     onPress: () => void;
+    onRemove?: () => void;
 };
 
-export default function ProductCard({ product, onPress, }: ProductCardProps) {
+export default function ProductCard({ product, onPress, onRemove }: ProductCardProps) {
     return (
         <Pressable
             style={({ pressed }) => [
@@ -26,9 +28,22 @@ export default function ProductCard({ product, onPress, }: ProductCardProps) {
             />
 
             <View style={styles.productInfo}>
-                <Text style={styles.productBrand}>
-                    {product.brand ?? 'Akıllı telefon'}
-                </Text>
+                <View style={styles.headerRow}>
+                    <Text style={styles.productBrand}>
+                        {product.brand ?? 'Akıllı telefon'}
+                    </Text>
+
+                    {onRemove && (
+                        <Pressable
+                            onPress={onRemove}
+                            hitSlop={10}
+                            accessibilityRole="button"
+                            accessibilityLabel={`${product.title} kaydedilenlerden çıkar`}
+                        >
+                            <Ionicons name="bookmark" size={22} color="#2457E6" />
+                        </Pressable>
+                    )}
+                </View>
 
                 <Text style={styles.productName} numberOfLines={2}>
                     {product.title}
@@ -78,10 +93,16 @@ const styles = StyleSheet.create({
         borderRadius: 18,
     },
     productBrand: {
+        flex: 1,
         fontSize: 12,
         fontWeight: '600',
         color: '#64748B',
         marginBottom: 4,
+    },
+    headerRow: {
+        flexDirection: 'row',
+        alignItems: 'flex-start',
+        gap: 8,
     },
     productName: {
         fontSize: 18,

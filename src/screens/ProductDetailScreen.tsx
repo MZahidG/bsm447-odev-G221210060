@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Image, Pressable, ScrollView, StyleSheet, Text } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../navigation/types';
@@ -113,6 +113,36 @@ export default function ProductDetailScreen({ route }: Props) {
 
                 <Text style={styles.sectionTitle}>Açıklama</Text>
                 <Text style={styles.description}>{product.description}</Text>
+
+
+                <Text style={styles.sectionTitle}>Yorumlar</Text>
+                {(product.reviews ?? []).length === 0 ? (
+                    <Text style={styles.description}>
+                        Bu ürün için henüz yorum yok.
+                    </Text>
+                ) : (
+                    (product.reviews ?? []).map((review, index) => (
+                        <View
+                            key={`${review.reviewerName}-${index}`}
+                            style={styles.reviewCard}
+                        >
+                            <Text style={styles.reviewerName}>
+                                {review.reviewerName}
+                            </Text>
+                            <Text style={styles.reviewRating}>
+                                {'★'.repeat(review.rating)}
+                                {'☆'.repeat(5 - review.rating)}
+                            </Text>
+                            <Text style={styles.reviewComment}>
+                                {review.comment}
+                            </Text>
+                            <Text style={styles.reviewDate}>
+                                {new Date(review.date).toLocaleDateString('tr-TR')}
+                            </Text>
+                        </View>
+                    ))
+                )}
+
             </ScrollView>
         </SafeAreaView>
     );
@@ -226,5 +256,34 @@ const styles = StyleSheet.create({
     },
     savedButtonText: {
         color: '#FFFFFF',
+    },
+    reviewCard: {
+        marginTop: 12,
+        padding: 16,
+        backgroundColor: '#FFFFFF',
+        borderWidth: 1,
+        borderColor: '#E2E7F0',
+        borderRadius: 14,
+    },
+    reviewerName: {
+        fontSize: 15,
+        fontWeight: '700',
+        color: '#142033',
+    },
+    reviewRating: {
+        marginTop: 4,
+        fontSize: 14,
+        color: '#F59E0B',
+    },
+    reviewComment: {
+        marginTop: 8,
+        fontSize: 15,
+        lineHeight: 22,
+        color: '#475569',
+    },
+    reviewDate: {
+        marginTop: 8,
+        fontSize: 12,
+        color: '#94A3B8',
     },
 });

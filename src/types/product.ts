@@ -1,3 +1,10 @@
+export type Review = {
+    rating: number;
+    comment: string;
+    date: string;
+    reviewerName: string;
+};
+
 export type Product = {
     id: number;
     title: string;
@@ -9,4 +16,5 @@ export type Product = {
     brand?: string;
     rating: number;
     images: string[];
+    reviews?: Review[];
 };
