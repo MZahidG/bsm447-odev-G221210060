@@ -4,7 +4,7 @@
 
 Teknova, akıllı telefonları sade ve modern bir arayüzde bir araya getirmeyi amaçlayan mobil mağaza projesidir. Sakarya Üniversitesi BSM447 Mobil Uygulama Geliştirme dersi dönem ödevi kapsamında hazırlanacaktır.
 
-> **Proje durumu:** Tasarım aşamasında. Uygulama adı ve ilk logo konsepti seçildi. Ekran tasarımları onay sürecinde; uygulama geliştirmesi henüz başlamadı.
+> **Proje durumu:** Uygulama çalışıyor. Ürünler, Ürün Detayı ve Kaydedilenler ekranları tamamlandı; Expo Go ile telefonda denendi. APK, ekran görüntüleri ve ekran kaydı hazırlanıyor.
 
 ## Ödev bilgileri
 
@@ -16,8 +16,8 @@ Teknova, akıllı telefonları sade ve modern bir arayüzde bir araya getirmeyi 
 | Ek kural | 5 - Yükleniyor göstergesi, hata mesajı ve Tekrar dene |
 | Uygulama adı | Teknova |
 | GitHub deposu | bsm447-odev-G221210060 |
-| Kalıcı veri yöntemi | AsyncStorage (planlanan) |
-| Teknoloji | React Native + Expo, TypeScript, React Navigation (planlanan) |
+| Kalıcı veri yöntemi | AsyncStorage (`@react-native-async-storage/async-storage`) |
+| Teknoloji | React Native + Expo, TypeScript, React Navigation (Bottom Tab + Native Stack) |
 
 ## Planlanan ekranlar
 
@@ -27,7 +27,7 @@ Teknova, akıllı telefonları sade ve modern bir arayüzde bir araya getirmeyi 
 | Ürün Detayı | Büyük ürün görselleri, marka, açıklama, fiyatlar, puan, stok, yorumlar ve kaydetme düğmesi |
 | Kaydedilenler | Kaydedilen telefonlar, ürün detayına geçiş ve boş liste görünümü |
 
-Ürünler ve Kaydedilenler alt sekmelerde yer alacak. Ürün Detayı geri dönüşlü ayrı bir ekran olarak açılacak. Kaydedilen ürünler uygulama kapatılıp yeniden açıldığında korunacak.
+Ürünler ve Kaydedilenler alt sekmelerde yer alır. Ürün Detayı geri dönüşlü ayrı bir ekran olarak açılır. Kaydedilen ürünler AsyncStorage ile telefonda saklanır; uygulama kapatılıp yeniden açıldığında korunur.
 
 ### Konuya özel gereksinimler
 
@@ -57,8 +57,6 @@ Telefon kataloğu uygulama çalışırken bu kaynaktan alınacak; sabit bir kata
 - [10 günlük geliştirme ve commit planı](docs/YOL_HARITASI.md)
 - [İlk ekran ve mimari planı](docs/TASARIM.md) — önceki CepVitrin adıyla hazırlanmış başlangıç belgesi; Teknova tasarımına göre güncellenecek.
 - [Teslim kontrol listesi](docs/TESLIM.md)
-
-Önce görsel tasarım tamamlanıp onaylanacak, ardından uygulama geliştirmesine geçilecek.
 
 ## Ekran görüntüleri
 
