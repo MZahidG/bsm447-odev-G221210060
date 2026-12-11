@@ -14,6 +14,8 @@ type SavedProductsContextValue = {
     savedProducts: Product[];
     isSaved: (productId: number) => boolean;
     toggleSaved: (product: Product) => void;
+    /** Telefondaki kayıtları okuma denemesi bitti mi (başarılı ya da değil). */
+    isHydrated: boolean;
 };
 
 const SavedProductsContext =
@@ -22,6 +24,7 @@ const SavedProductsContext =
 export function SavedProductsProvider({ children }: { children: ReactNode }) {
     const [savedProducts, setSavedProducts] = useState<Product[]>([]);
     const [isLoaded, setIsLoaded] = useState(false);
+    const [isHydrated, setIsHydrated] = useState(false);
 
     // Uygulama açılınca kayıtlı ürünleri telefondan bir kez oku.
     useEffect(() => {
@@ -40,6 +43,10 @@ export function SavedProductsProvider({ children }: { children: ReactNode }) {
                 setIsLoaded(true);
             } catch (error) {
                 console.warn('Kaydedilen ürünler okunamadı.', error);
+            } finally {
+                // Açılış ekranı bu bayrağı bekler; okuma başarısız olsa da
+                // uygulama açılır, ama isLoaded false kaldığı için diske yazılmaz.
+                setIsHydrated(true);
             }
         }
 
@@ -71,7 +78,7 @@ export function SavedProductsProvider({ children }: { children: ReactNode }) {
 
     return (
         <SavedProductsContext.Provider
-            value={{ savedProducts, isSaved, toggleSaved }}
+            value={{ savedProducts, isSaved, toggleSaved, isHydrated }}
         >
             {children}
         </SavedProductsContext.Provider>

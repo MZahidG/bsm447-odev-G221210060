@@ -74,9 +74,14 @@ function MainTabs() {
     );
 }
 
-export default function AppNavigator() {
+type AppNavigatorProps = {
+    /** Navigasyon ağacı ilk kez hazır olduğunda çağrılır. */
+    onReady?: () => void;
+};
+
+export default function AppNavigator({ onReady }: AppNavigatorProps) {
     return (
-        <NavigationContainer>
+        <NavigationContainer onReady={onReady}>
             <Stack.Navigator
                 screenOptions={{
                     headerStyle: {
