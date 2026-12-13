@@ -1,5 +1,6 @@
 import * as SplashScreen from 'expo-splash-screen';
-import { useCallback, useState } from 'react';
+import { StatusBar } from 'expo-status-bar';
+import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import AppNavigator from './src/navigation/AppNavigator';
@@ -7,46 +8,37 @@ import {
     SavedProductsProvider,
     useSavedProducts,
 } from './src/context/SavedProductsContext';
-import LoadingScreen from './src/brand/LoadingScreen';
+import { ThemeProvider, useTheme } from './src/theme/ThemeContext';
 
-// Native splash, JS tarafındaki açılış ekranı çizilene kadar açık kalır.
-SplashScreen.preventAutoHideAsync().catch(() => {});
+// Telefonun açılış ekranı (lacivert zeminde T + TEKNOVA),
+// uygulama hazır olana kadar kendiliğinden kapanmasın.
+SplashScreen.preventAutoHideAsync().catch(() => { });
 
 function AppShell() {
     const { isHydrated } = useSavedProducts();
+    const { isDark, isThemeLoaded } = useTheme();
     const [navigationReady, setNavigationReady] = useState(false);
-    const [showLoading, setShowLoading] = useState(true);
 
-    // Uygulama, açılış ekranının arkasında gerçekten yüklenir:
-    // kayıtlı ürünler okunur ve navigasyon ağacı hazırlanır.
-    const ready = isHydrated && navigationReady;
+    // Kayıtlı ürünler ve tema seçimi okununca, navigasyon da hazırsa
+    // uygulama kullanıma hazırdır.
+    const ready = isHydrated && isThemeLoaded && navigationReady;
 
     const handleNavigationReady = useCallback(
         () => setNavigationReady(true),
         []
     );
-    const hideNativeSplash = useCallback(() => SplashScreen.hide(), []);
-    const handleLoadingFinish = useCallback(() => setShowLoading(false), []);
+
+    // Hazır olunca açılış ekranını kapat; ürünler ekranı görünür.
+    useEffect(() => {
+        if (ready) {
+            SplashScreen.hide();
+        }
+    }, [ready]);
 
     return (
         <View style={styles.root}>
-            <View
-                style={styles.root}
-                importantForAccessibility={
-                    showLoading ? 'no-hide-descendants' : 'auto'
-                }
-                accessibilityElementsHidden={showLoading}
-            >
-                <AppNavigator onReady={handleNavigationReady} />
-            </View>
-
-            {showLoading && (
-                <LoadingScreen
-                    ready={ready}
-                    onFirstLayout={hideNativeSplash}
-                    onFinish={handleLoadingFinish}
-                />
-            )}
+            <StatusBar style={isDark ? 'light' : 'dark'} />
+            <AppNavigator onReady={handleNavigationReady} />
         </View>
     );
 }
@@ -54,9 +46,11 @@ function AppShell() {
 export default function App() {
     return (
         <SafeAreaProvider>
-            <SavedProductsProvider>
-                <AppShell />
-            </SavedProductsProvider>
+            <ThemeProvider>
+                <SavedProductsProvider>
+                    <AppShell />
+                </SavedProductsProvider>
+            </ThemeProvider>
         </SafeAreaProvider>
     );
 }

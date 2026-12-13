@@ -1,10 +1,12 @@
-import { StatusBar } from 'expo-status-bar';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, FlatList, Image, Pressable, StyleSheet, Text, TextInput, View, } from 'react-native';
-import { SafeAreaProvider, SafeAreaView, } from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { fetchProducts } from '../services/product';
 import type { Product } from '../types/product';
 import ProductCard from '../components/ProductCard';
+import ThemeToggle from '../components/ThemeToggle';
+import { useTheme } from '../theme/ThemeContext';
+import type { ThemeColors } from '../theme/colors';
 import type { CompositeScreenProps } from '@react-navigation/native';
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -19,6 +21,8 @@ type Props = CompositeScreenProps<
 >;
 
 export default function ProductsScreen({ navigation }: Props) {
+    const { colors, isDark } = useTheme();
+    const styles = useMemo(() => createStyles(colors), [colors]);
     const [searchText, setSearchText] = useState('');
     const [products, setProducts] = useState<Product[]>([]);
     const [loading, setLoading] = useState(true);
@@ -71,12 +75,16 @@ export default function ProductsScreen({ navigation }: Props) {
             style={styles.container}
             edges={['top', 'left', 'right']}
         >
-            <Text style={styles.title}>Teknova</Text>
+            <View style={styles.headerRow}>
+                <Text style={styles.title}>Teknova</Text>
+                <ThemeToggle />
+            </View>
             <Text style={styles.subtitle}>Yeni telefonunu keşfet.</Text>
             <TextInput
                 style={styles.searchInput}
                 placeholder="Telefon ara"
-                placeholderTextColor="#64748B"
+                placeholderTextColor={colors.textMuted}
+                keyboardAppearance={isDark ? 'dark' : 'light'}
                 value={searchText}
                 onChangeText={setSearchText}
                 autoCapitalize="none"
@@ -86,7 +94,7 @@ export default function ProductsScreen({ navigation }: Props) {
             />
             {loading ? (
                 <View style={styles.stateContainer}>
-                    <ActivityIndicator size="large" color="#2457E6" />
+                    <ActivityIndicator size="large" color={colors.primary} />
                     <Text style={styles.stateTitle}>Telefonlar yükleniyor…</Text>
                 </View>
             ) : error ? (
@@ -124,81 +132,92 @@ export default function ProductsScreen({ navigation }: Props) {
                     )}
                 />
             )}
-            <StatusBar style="dark" />
         </SafeAreaView>
     );
 }
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: '#F5F7FB',
-        paddingHorizontal: 24,
-        paddingTop: 16,
-    },
-    title: {
-        fontSize: 36,
-        fontWeight: '700',
-        color: '#142033',
-    },
-    subtitle: {
-        marginTop: 8,
-        fontSize: 16,
-        color: '#64748B',
-    },
-    searchInput: {
-        marginTop: 24,
-        minHeight: 52,
-        paddingHorizontal: 16,
-        paddingVertical: 12,
-        backgroundColor: '#FFFFFF',
-        borderWidth: 1,
-        borderColor: '#E2E7F0',
-        borderRadius: 14,
-        fontSize: 16,
-        color: '#142033',
-    }, productList: {
-        flex: 1,
-        marginTop: 24,
-    },
-    listContent: {
-        paddingBottom: 24,
-    },
-    emptyText: {
-        paddingVertical: 40,
-        textAlign: 'center',
-        fontSize: 16,
-        color: '#64748B',
-    }, stateContainer: {
-        flex: 1,
-        alignItems: 'center',
-        justifyContent: 'center',
-        paddingVertical: 32,
-    },
-    stateTitle: {
-        marginTop: 16,
-        fontSize: 20,
-        fontWeight: '700',
-        color: '#142033',
-        textAlign: 'center',
-    },
-    stateDescription: {
-        marginTop: 8,
-        fontSize: 15,
-        lineHeight: 22,
-        color: '#64748B',
-        textAlign: 'center',
-    },
-    retryButton: {
-        marginTop: 24,
-        minHeight: 48,
-        paddingHorizontal: 24,
-        paddingVertical: 14,
-        borderRadius: 12,
-        backgroundColor: '#2457E6',
-    },
-    retryButtonText: {
-        color: '#FFFFFF',
-        fontSize: 16,
-        fontWeight: '600',
-    },
-});
+// Stiller temanın renklerinden üretilir; tema değişince yeniden oluşturulur.
+function createStyles(colors: ThemeColors) {
+    return StyleSheet.create({
+        container: {
+            flex: 1,
+            backgroundColor: colors.background,
+            paddingHorizontal: 24,
+            paddingTop: 16,
+        },
+        headerRow: {
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 12,
+        },
+        title: {
+            flexShrink: 1,
+            fontSize: 36,
+            fontWeight: '700',
+            color: colors.text,
+        },
+        subtitle: {
+            marginTop: 8,
+            fontSize: 16,
+            color: colors.textMuted,
+        },
+        searchInput: {
+            marginTop: 24,
+            minHeight: 52,
+            paddingHorizontal: 16,
+            paddingVertical: 12,
+            backgroundColor: colors.surface,
+            borderWidth: 1,
+            borderColor: colors.border,
+            borderRadius: 14,
+            fontSize: 16,
+            color: colors.text,
+        },
+        productList: {
+            flex: 1,
+            marginTop: 24,
+        },
+        listContent: {
+            paddingBottom: 24,
+        },
+        emptyText: {
+            paddingVertical: 40,
+            textAlign: 'center',
+            fontSize: 16,
+            color: colors.textMuted,
+        },
+        stateContainer: {
+            flex: 1,
+            alignItems: 'center',
+            justifyContent: 'center',
+            paddingVertical: 32,
+        },
+        stateTitle: {
+            marginTop: 16,
+            fontSize: 20,
+            fontWeight: '700',
+            color: colors.text,
+            textAlign: 'center',
+        },
+        stateDescription: {
+            marginTop: 8,
+            fontSize: 15,
+            lineHeight: 22,
+            color: colors.textMuted,
+            textAlign: 'center',
+        },
+        retryButton: {
+            marginTop: 24,
+            minHeight: 48,
+            paddingHorizontal: 24,
+            paddingVertical: 14,
+            borderRadius: 12,
+            backgroundColor: colors.primary,
+        },
+        retryButtonText: {
+            color: colors.onPrimary,
+            fontSize: 16,
+            fontWeight: '600',
+        },
+    });
+}

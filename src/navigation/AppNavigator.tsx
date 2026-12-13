@@ -1,4 +1,8 @@
-import { NavigationContainer } from '@react-navigation/native';
+import {
+    DarkTheme,
+    DefaultTheme,
+    NavigationContainer,
+} from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { Ionicons } from '@react-native-vector-icons/ionicons';
@@ -9,24 +13,26 @@ import SavedProductsScreen from '../screens/SavedProductsScreen';
 import ProductDetailScreen from '../screens/ProductDetailScreen';
 
 import type { TabParamList, RootStackParamList } from './types';
+import { useTheme } from '../theme/ThemeContext';
 
 const Tab = createBottomTabNavigator<TabParamList>();
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 function MainTabs() {
     const insets = useSafeAreaInsets();
+    const { colors } = useTheme();
 
     return (
         <Tab.Navigator
             screenOptions={{
                 headerShown: false,
-                tabBarActiveTintColor: '#2457E6',
-                tabBarInactiveTintColor: '#64748B',
+                tabBarActiveTintColor: colors.primary,
+                tabBarInactiveTintColor: colors.textMuted,
                 tabBarHideOnKeyboard: true,
                 tabBarStyle: {
-                    backgroundColor: '#FFFFFF',
+                    backgroundColor: colors.surface,
                     borderTopWidth: 1,
-                    borderTopColor: '#E2E7F0',
+                    borderTopColor: colors.border,
                     height: 60 + insets.bottom,
                     paddingTop: 4,
                     paddingBottom: insets.bottom + 4,
@@ -80,17 +86,34 @@ type AppNavigatorProps = {
 };
 
 export default function AppNavigator({ onReady }: AppNavigatorProps) {
+    const { isDark, colors } = useTheme();
+
+    // React Navigation'ın kendi teması da uygulama renklerine uyar;
+    // böylece ekran geçişlerinde arkada beyaz/siyah boşluk görünmez.
+    const baseTheme = isDark ? DarkTheme : DefaultTheme;
+    const navigationTheme = {
+        ...baseTheme,
+        colors: {
+            ...baseTheme.colors,
+            primary: colors.primary,
+            background: colors.background,
+            card: colors.surface,
+            text: colors.text,
+            border: colors.border,
+        },
+    };
+
     return (
-        <NavigationContainer onReady={onReady}>
+        <NavigationContainer onReady={onReady} theme={navigationTheme}>
             <Stack.Navigator
                 screenOptions={{
                     headerStyle: {
-                        backgroundColor: '#F5F7FB',
+                        backgroundColor: colors.background,
                     },
-                    headerTintColor: '#142033',
+                    headerTintColor: colors.text,
                     headerShadowVisible: false,
                     contentStyle: {
-                        backgroundColor: '#F5F7FB',
+                        backgroundColor: colors.background,
                     },
                 }}
             >

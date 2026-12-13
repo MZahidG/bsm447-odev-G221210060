@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@react-native-vector-icons/ionicons';
@@ -6,6 +7,9 @@ import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import ProductCard from '../components/ProductCard';
 import { useSavedProducts } from '../context/SavedProductsContext';
+import ThemeToggle from '../components/ThemeToggle';
+import { useTheme } from '../theme/ThemeContext';
+import type { ThemeColors } from '../theme/colors';
 import type {
     TabParamList,
     RootStackParamList,
@@ -17,6 +21,8 @@ type Props = CompositeScreenProps<
 >;
 
 export default function SavedProductsScreen({ navigation }: Props) {
+    const { colors } = useTheme();
+    const styles = useMemo(() => createStyles(colors), [colors]);
     const { savedProducts, toggleSaved } = useSavedProducts();
 
     return (
@@ -24,7 +30,10 @@ export default function SavedProductsScreen({ navigation }: Props) {
             style={styles.container}
             edges={['top', 'left', 'right']}
         >
-            <Text style={styles.title}>Kaydedilenler</Text>
+            <View style={styles.headerRow}>
+                <Text style={styles.title}>Kaydedilenler</Text>
+                <ThemeToggle />
+            </View>
             <Text style={styles.subtitle}>
                 Beğendiğin telefonlar bir arada.
             </Text>
@@ -34,7 +43,7 @@ export default function SavedProductsScreen({ navigation }: Props) {
                     <Ionicons
                         name="bookmark-outline"
                         size={48}
-                        color="#94A3B8"
+                        color={colors.textFaint}
                     />
                     <Text style={styles.emptyTitle}>Henüz kayıt yok</Text>
                     <Text style={styles.emptyDescription}>
@@ -65,47 +74,57 @@ export default function SavedProductsScreen({ navigation }: Props) {
     );
 }
 
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: '#F5F7FB',
-        paddingHorizontal: 24,
-        paddingTop: 16,
-    },
-    title: {
-        fontSize: 28,
-        fontWeight: '700',
-        color: '#142033',
-    },
-    subtitle: {
-        marginTop: 8,
-        fontSize: 16,
-        color: '#64748B',
-    },
-    productList: {
-        flex: 1,
-        marginTop: 24,
-    },
-    listContent: {
-        paddingBottom: 24,
-    },
-    emptyContainer: {
-        flex: 1,
-        alignItems: 'center',
-        justifyContent: 'center',
-        paddingVertical: 32,
-    },
-    emptyTitle: {
-        marginTop: 16,
-        fontSize: 22,
-        fontWeight: '700',
-        color: '#142033',
-    },
-    emptyDescription: {
-        marginTop: 8,
-        fontSize: 15,
-        lineHeight: 22,
-        color: '#64748B',
-        textAlign: 'center',
-    },
-});
+// Stiller temanın renklerinden üretilir; tema değişince yeniden oluşturulur.
+function createStyles(colors: ThemeColors) {
+    return StyleSheet.create({
+        container: {
+            flex: 1,
+            backgroundColor: colors.background,
+            paddingHorizontal: 24,
+            paddingTop: 16,
+        },
+        headerRow: {
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 12,
+        },
+        title: {
+            flexShrink: 1,
+            fontSize: 28,
+            fontWeight: '700',
+            color: colors.text,
+        },
+        subtitle: {
+            marginTop: 8,
+            fontSize: 16,
+            color: colors.textMuted,
+        },
+        productList: {
+            flex: 1,
+            marginTop: 24,
+        },
+        listContent: {
+            paddingBottom: 24,
+        },
+        emptyContainer: {
+            flex: 1,
+            alignItems: 'center',
+            justifyContent: 'center',
+            paddingVertical: 32,
+        },
+        emptyTitle: {
+            marginTop: 16,
+            fontSize: 22,
+            fontWeight: '700',
+            color: colors.text,
+        },
+        emptyDescription: {
+            marginTop: 8,
+            fontSize: 15,
+            lineHeight: 22,
+            color: colors.textMuted,
+            textAlign: 'center',
+        },
+    });
+}
