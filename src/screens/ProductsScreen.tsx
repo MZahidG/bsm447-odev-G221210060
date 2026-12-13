@@ -5,6 +5,7 @@ import { fetchProducts } from '../services/product';
 import type { Product } from '../types/product';
 import ProductCard from '../components/ProductCard';
 import ThemeToggle from '../components/ThemeToggle';
+import { TeknovaMark } from '../brand/TeknovaMark';
 import { useTheme } from '../theme/ThemeContext';
 import type { ThemeColors } from '../theme/colors';
 import type { CompositeScreenProps } from '@react-navigation/native';
@@ -76,10 +77,17 @@ export default function ProductsScreen({ navigation }: Props) {
             edges={['top', 'left', 'right']}
         >
             <View style={styles.headerRow}>
-                <Text style={styles.title}>Teknova</Text>
+                {/* Marka: solda T sembolü, sağında ince başlık ve hemen
+                    altında kısa açıklama */}
+                <View style={styles.brandRow}>
+                    <TeknovaMark size={46} tone={isDark ? 'dark' : 'light'} />
+                    <View style={styles.titleBlock}>
+                        <Text style={styles.title}>Teknova</Text>
+                        <Text style={styles.subtitle}>Yeni telefonunu keşfet</Text>
+                    </View>
+                </View>
                 <ThemeToggle />
             </View>
-            <Text style={styles.subtitle}>Yeni telefonunu keşfet.</Text>
             <TextInput
                 style={styles.searchInput}
                 placeholder="Telefon ara"
@@ -150,15 +158,23 @@ function createStyles(colors: ThemeColors) {
             justifyContent: 'space-between',
             gap: 12,
         },
+        brandRow: {
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: 6,
+        },
         title: {
-            flexShrink: 1,
-            fontSize: 36,
-            fontWeight: '700',
+            fontSize: 28,
+            fontWeight: '500',
+            letterSpacing: 0.3,
             color: colors.text,
         },
+        titleBlock: {
+            marginTop: 6,
+        },
         subtitle: {
-            marginTop: 8,
-            fontSize: 16,
+            marginTop: 1,
+            fontSize: 13,
             color: colors.textMuted,
         },
         searchInput: {
