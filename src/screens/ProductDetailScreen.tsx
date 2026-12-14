@@ -87,7 +87,7 @@ export default function ProductDetailScreen({ route }: Props) {
                 </Text>
                 <Text style={styles.title}>{product.title}</Text>
                 <Text style={styles.summary}>
-                    Puan: {product.rating.toFixed(1)} / 5 · Stok: {product.stock} adet
+                    Puan: {product.rating.toLocaleString('tr-TR', { maximumFractionDigits: 1 })} / 5 · Stok: {product.stock} adet
                 </Text>
 
                 <Text style={styles.originalPrice}>
@@ -97,7 +97,7 @@ export default function ProductDetailScreen({ route }: Props) {
                     {formatPrice(discountedPrice)}
                 </Text>
                 <Text style={styles.summary}>
-                    %{product.discountPercentage.toFixed(0)} indirim uygulandı
+                    %{product.discountPercentage.toLocaleString('tr-TR')} indirim uygulandı
                 </Text>
 
                 {product.stock < 10 && (
