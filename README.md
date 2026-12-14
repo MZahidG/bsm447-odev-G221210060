@@ -65,8 +65,3 @@ Telefonda Expo Go ile QR kod okutularak açılabiliyor.
 
 - APK: [Teknova v1.0.0](https://github.com/MZahidG/bsm447-odev-G221210060/releases/tag/v1.0.0)
 - Ekran kaydı: [Videoyu izle](https://github.com/MZahidG/bsm447-odev-G221210060/releases/download/v1.0.0/video.mp4)
-
-## Diğer belgeler
-
-- [Geliştirme planı](docs/YOL_HARITASI.md)
-- [Teslim kontrol listesi](docs/TESLIM.md)
